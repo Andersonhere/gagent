@@ -1,0 +1,16 @@
+2026-12-14 21:40:12,104 INFO  [req-20261214-1000] order_api - POST /api/v1/orders user=u_881 sku=SKU_101 qty=2 coupon=NEW_USER_20 -> 200 OK (42ms)
+2026-12-14 21:42:05,318 INFO  [req-20261214-1001] order_api - POST /api/v1/orders user=u_902 sku=SKU_205 qty=1 coupon=VIP_85
+2026-12-14 21:42:05,331 ERROR [req-20261214-1001] order_api - Unhandled exception during create_order: KeyError: 'amount_cents'
+Traceback (most recent call last):
+  File "src/order_service.py", line 14, in create_order
+    payable_cents = apply_coupon(subtotal_cents, coupon_code)
+  File "src/coupon_service.py", line 26, in apply_coupon
+    discount = coupon["amount_cents"]
+KeyError: 'amount_cents'
+2026-12-14 21:42:05,332 ERROR [req-20261214-1001] access_log - POST /api/v1/orders -> 500 Internal Server Error (14ms)
+2026-12-14 21:45:19,802 INFO  [req-20261214-1002] pay_api - POST /api/v1/payments order_id=ORD-u_902-SKU_101 merchant_id=mch_test_09 amount_cents=8000
+2026-12-14 21:45:19,809 WARN  [req-20261214-1002] payment_service - Payment rejected: err_code=ERR_MERCHANT_CALLBACK_MISSING merchant_id=mch_test_09 detail="商户 mch_test_09 未配置 callback_url"
+2026-12-14 21:45:19,810 INFO  [req-20261214-1002] access_log - POST /api/v1/payments -> 400 Bad Request (8ms)
+2026-12-14 21:48:44,012 INFO  [req-20261214-1003] order_api - POST /api/v1/orders user=u_777 sku=SKU_999 qty=3 coupon=None
+2026-12-14 21:48:47,015 ERROR [req-20261214-1003] inventory_client - Upstream call to http://inventory-svc.internal:8080/api/v1/reserve failed: TimeoutError: Read timed out after 3000ms
+2026-12-14 21:48:47,016 ERROR [req-20261214-1003] access_log - POST /api/v1/orders -> 504 Gateway Timeout (3004ms)

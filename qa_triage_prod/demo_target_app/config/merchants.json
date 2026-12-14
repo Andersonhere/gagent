@@ -1,0 +1,12 @@
+{
+  "mch_prod_01": {
+    "name": "官方旗舰店",
+    "callback_url": "https://merchant.example.com/pay/notify",
+    "enabled": true
+  },
+  "mch_test_09": {
+    "name": "QA压测专用商户09",
+    "callback_url": "",
+    "enabled": true
+  }
+}
